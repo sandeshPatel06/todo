@@ -4,11 +4,12 @@
   const STORAGE_KEY = 'taskdesk_tg_todo_v1';
   // Zero-blue architectural palette for custom lists
   const LIST_COLORS = ['#E89358', '#58B478', '#E3A73C', '#DF574E', '#C47D6A', '#9A8F85', '#B5A642', '#7BA888'];
-  const THEMES = ['smoked-amber', 'botanical-jade', 'frosted-linen'];
+  const THEMES = ['smoked-amber', 'botanical-jade', 'frosted-linen', 'blueprint'];
   const THEME_META = {
     'smoked-amber': { label: 'Smoked Amber', color: '#0F0E0D' },
     'botanical-jade': { label: 'Botanical Jade', color: '#0B100D' },
-    'frosted-linen': { label: 'Frosted Linen', color: '#E6DFD6' }
+    'frosted-linen': { label: 'Frosted Linen', color: '#E6DFD6' },
+    'blueprint': { label: 'Blueprint', color: '#001848' }
   };
 
   /* =========================================================
@@ -85,25 +86,17 @@
   /* =========================================================
      STORAGE & DEFAULT STATE (clean — no seeded tasks)
      ========================================================= */
-  const SAMPLE_TITLES = [
-    'Finalize API rate-limit middleware & unit tests',
-    'Review pull requests before afternoon standup',
-    'Renew domain & check SSL auto-renewal logs',
-    'Pick up coffee beans, oats, and USB-C cable',
-    'Plan weekend hike route & download offline map',
-    'Back up local dotfiles to private repo'
-  ];
 
   function createDefaultState() {
     return {
       lists: [
-        { id: 'work', name: 'Work', color: '#58B478' },
-        { id: 'personal', name: 'Personal', color: '#E89358' },
-        { id: 'errands', name: 'Errands', color: '#E3A73C' }
+        { id: 'inbox', name: 'Inbox', color: '#E89358' },
+        { id: 'work', name: 'Work', color: '#018ABE' },
+        { id: 'personal', name: 'Personal', color: '#02457A' }
       ],
       tasks: [],
       ui: {
-        theme: 'smoked-amber',
+        theme: 'blueprint',
         activeView: 'inbox',
         selectedTaskId: null,
         sortBy: 'manual',
@@ -114,153 +107,6 @@
         version: 2
       }
     };
-  }
-
-  function createSampleState() {
-    const now = new Date().toISOString();
-    const today = getLocalDateStr(0);
-    const tomorrow = getLocalDateStr(1);
-    const nextWeek = getLocalDateStr(4);
-    const yesterday = getLocalDateStr(-1);
-
-    const tasks = [
-      {
-        id: uid('t'),
-        title: 'Finalize API rate-limit middleware & unit tests',
-        notes: 'Verify token bucket behavior under burst traffic and update the deployment checklist.',
-        completed: false,
-        completedAt: null,
-        listId: 'work',
-        priority: 'high',
-        dueDate: today,
-        dueTime: '17:00',
-        recurrence: 'none',
-        pinned: true,
-        tags: ['backend', 'release'],
-        subtasks: [
-          { id: uid('st'), title: 'Add Redis fallback for local dev', completed: true },
-          { id: uid('st'), title: 'Write 429 retry-after header test', completed: false },
-          { id: uid('st'), title: 'Update OpenAPI error schema', completed: false }
-        ],
-        focusMinutes: 25,
-        order: 0,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: uid('t'),
-        title: 'Review pull requests before afternoon standup',
-        notes: 'Focus on auth refactor PR #142 and database migration script.',
-        completed: false,
-        completedAt: null,
-        listId: 'work',
-        priority: 'medium',
-        dueDate: today,
-        dueTime: '14:30',
-        recurrence: 'weekdays',
-        pinned: false,
-        tags: ['review'],
-        subtasks: [],
-        focusMinutes: 0,
-        order: 1,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: uid('t'),
-        title: 'Renew domain & check SSL auto-renewal logs',
-        notes: 'Check registrar billing card expiry before renewal window.',
-        completed: false,
-        completedAt: null,
-        listId: 'inbox',
-        priority: 'high',
-        dueDate: yesterday,
-        dueTime: null,
-        recurrence: 'none',
-        pinned: false,
-        tags: ['ops'],
-        subtasks: [],
-        focusMinutes: 0,
-        order: 2,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: uid('t'),
-        title: 'Pick up coffee beans, oats, and USB-C cable',
-        notes: '',
-        completed: false,
-        completedAt: null,
-        listId: 'errands',
-        priority: 'low',
-        dueDate: tomorrow,
-        dueTime: null,
-        recurrence: 'none',
-        pinned: false,
-        tags: ['shopping'],
-        subtasks: [
-          { id: uid('st'), title: 'Medium roast whole beans', completed: false },
-          { id: uid('st'), title: '2m braided USB-C cable', completed: false }
-        ],
-        focusMinutes: 0,
-        order: 3,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: uid('t'),
-        title: 'Plan weekend hike route & download offline map',
-        notes: 'Check weather forecast on Thursday night.',
-        completed: false,
-        completedAt: null,
-        listId: 'personal',
-        priority: 'none',
-        dueDate: nextWeek,
-        dueTime: null,
-        recurrence: 'none',
-        pinned: false,
-        tags: ['outdoors'],
-        subtasks: [],
-        focusMinutes: 0,
-        order: 4,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: uid('t'),
-        title: 'Back up local dotfiles to private repo',
-        notes: 'Included zshrc, tmux.conf, and neovim init.',
-        completed: true,
-        completedAt: now,
-        listId: 'personal',
-        priority: 'low',
-        dueDate: today,
-        dueTime: null,
-        recurrence: 'monthly',
-        pinned: false,
-        tags: ['ops'],
-        subtasks: [],
-        focusMinutes: 15,
-        order: 5,
-        trashed: false,
-        trashedAt: null,
-        createdAt: now,
-        updatedAt: now
-      }
-    ];
-    const base = createDefaultState();
-    base.tasks = tasks;
-    return base;
   }
 
   let state = loadState();
@@ -289,10 +135,9 @@
         return createDefaultState();
       }
       if (!parsed.ui || parsed.ui.version == null) {
-        parsed.tasks = parsed.tasks.filter(t => !SAMPLE_TITLES.includes(t.title));
       }
       parsed.ui = Object.assign({
-        theme: 'smoked-amber',
+        theme: 'blueprint',
         activeView: 'inbox',
         selectedTaskId: null,
         sortBy: 'manual',
@@ -303,7 +148,7 @@
       }, parsed.ui || {});
       parsed.ui.version = 2;
       if (!THEMES.includes(parsed.ui.theme)) {
-        parsed.ui.theme = 'smoked-amber';
+        parsed.ui.theme = 'blueprint';
       }
       parsed.lists.forEach(l => {
         if (l.color === '#64B5EF' || l.color === '#2AABEE') l.color = '#E89358';
@@ -344,7 +189,7 @@
       undoSnapshot = null;
       saveState();
       renderAll();
-      showToast('Action undone');
+      showToast('Undone');
     } catch (err) {}
   }
 
@@ -558,7 +403,7 @@
      ========================================================= */
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.ui.theme);
-    const meta = THEME_META[state.ui.theme] || THEME_META['smoked-amber'];
+    const meta = THEME_META[state.ui.theme] || THEME_META['blueprint'];
     if (el.themeColorMeta) el.themeColorMeta.setAttribute('content', meta.color);
     el.railThemeBtn.title = `Theme: ${meta.label} — click to cycle`;
     el.themeOptionGrid.querySelectorAll('.theme-card').forEach(btn => {
@@ -839,53 +684,50 @@
     const view = state.ui.activeView;
     if (isSearch) {
       return {
-        title: 'No matching tasks',
-        desc: 'No tasks match your current search query or filters.',
-        actions: '<button type="button" class="btn-secondary-sm" data-empty-action="clear-filters">Clear Filters</button>'
+        title: 'No matches',
+        desc: 'Try clearing your search or filters.',
+        actions: '<button type="button" class="btn-secondary-sm" data-empty-action="clear-filters" aria-label="Clear all filters">Clear Filters</button>'
       };
     }
     if (view === 'trash') {
       return {
         title: 'Trash is empty',
-        desc: 'Deleted tasks stay here until you restore them or empty the trash.',
+        desc: 'Deleted tasks stay here until you remove them.',
         actions: ''
       };
     }
     if (view === 'completed') {
       return {
-        title: 'No completed tasks yet',
-        desc: 'Tasks you check off in any list will show up here for reference.',
+        title: 'No completed tasks',
+        desc: 'Tasks you check off will show here.',
         actions: ''
       };
     }
     if (view === 'pinned') {
       return {
-        title: 'No starred tasks',
-        desc: 'Click the star icon on any task to keep high-priority work pinned here.',
+        title: 'No pinned tasks',
+        desc: 'Pin a task to keep it here.',
         actions: ''
       };
     }
     if (view === 'today') {
       return {
         title: 'Nothing due today',
-        desc: 'Schedule an existing task for today or capture a new one below.',
-        actions: '<button type="button" class="btn-primary-sm" data-empty-action="focus-composer">Add Task for Today</button>'
+        desc: 'Capture a task or set a due date.',
+        actions: '<button type="button" class="btn-primary-sm" data-empty-action="focus-composer" aria-label="Capture a task for today">Capture Task</button>'
       };
     }
     if (view === 'upcoming') {
       return {
         title: 'No upcoming tasks',
-        desc: 'Tasks with future due dates will appear here so you can plan ahead.',
-        actions: '<button type="button" class="btn-primary-sm" data-empty-action="focus-composer">Schedule a Task</button>'
+        desc: 'Add a task with a future date.',
+        actions: '<button type="button" class="btn-primary-sm" data-empty-action="focus-composer" aria-label="Capture an upcoming task">Capture Task</button>'
       };
     }
-    const sampleBtn = state.tasks.length === 0
-      ? '<button type="button" class="btn-secondary-sm" data-empty-action="load-sample">Load Sample Tasks</button>'
-      : '';
     return {
       title: 'All clear here',
-      desc: 'Add a task below using #tags or !high priority, all stored privately in your browser.',
-      actions: `<button type="button" class="btn-primary-sm" data-empty-action="focus-composer">Add Task</button>${sampleBtn}`
+      desc: 'Capture a task below.',
+      actions: `<button type="button" class="btn-primary-sm" data-empty-action="focus-composer" aria-label="Capture a new task">Capture Task</button>`
     };
   }
 
@@ -952,14 +794,16 @@
   function renderInspector() {
     const task = state.tasks.find(t => t.id === state.ui.selectedTaskId);
     if (!task) {
-      el.inspectorPane.classList.add('closed');
-      el.inspectorPane.inert = true;
-      el.inspectorPane.setAttribute('aria-hidden', 'true');
+    el.inspectorPane.classList.add('closed');
+    el.inspectorPane.inert = true;
+    el.inspectorPane.setAttribute('aria-hidden', 'true');
+    el.inspectorPane.setAttribute('aria-expanded', 'false');
       return;
     }
     el.inspectorPane.classList.remove('closed');
     el.inspectorPane.inert = false;
     el.inspectorPane.setAttribute('aria-hidden', 'false');
+    el.inspectorPane.setAttribute('aria-expanded', 'true');
 
     el.inspTrashBanner.classList.toggle('visible', Boolean(task.trashed));
 
@@ -1112,7 +956,7 @@
     state.tasks.unshift(newTask);
     saveState();
     renderAll();
-    showToast('Task added');
+    showToast('Task captured');
   }
 
   function toggleTaskComplete(taskId) {
@@ -1141,7 +985,7 @@
         showToast(`Completed · Next scheduled for ${formatDueLabel(nextDate, task.dueTime)}`, true);
       }
     } else if (task.completed) {
-      showToast('Task completed', true);
+      showToast('Task done', true);
     }
 
     saveState();
@@ -1166,14 +1010,14 @@
       if (state.ui.selectedTaskId === taskId) state.ui.selectedTaskId = null;
       saveState();
       renderAll();
-      showToast('Permanently deleted', true);
+      showToast('Deleted forever', true);
     } else {
       task.trashed = true;
       task.trashedAt = new Date().toISOString();
       if (state.ui.selectedTaskId === taskId) state.ui.selectedTaskId = null;
       saveState();
       renderAll();
-      showToast('Moved to Trash', true);
+      showToast('Moved to trash', true);
     }
   }
 
@@ -1299,15 +1143,50 @@
     lastFocusedElement = document.activeElement;
     if (id === 'settingsModal') syncSettingsModalState();
     if (!dialog.open) dialog.showModal();
+    trapFocus(dialog);
+  }
+
+  function trapFocus(dialog) {
+    const focusable = dialog.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    dialog._focusTrapHandler = e => {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    dialog.addEventListener('keydown', dialog._focusTrapHandler);
+    if (first) setTimeout(() => first.focus(), 40);
+  }
+
+  function untrapFocus(dialog) {
+    if (dialog._focusTrapHandler) {
+      dialog.removeEventListener('keydown', dialog._focusTrapHandler);
+      dialog._focusTrapHandler = null;
+    }
   }
 
   function closeModal(id) {
     const dialog = document.getElementById(id);
-    if (dialog && dialog.open) dialog.close();
+    if (dialog && dialog.open) {
+      untrapFocus(dialog);
+      dialog.close();
+    }
   }
 
   function closeAllModals() {
-    document.querySelectorAll('dialog.modal-dialog[open]').forEach(d => d.close());
+    document.querySelectorAll('dialog.modal-dialog[open]').forEach(d => {
+      untrapFocus(d);
+      d.close();
+    });
   }
 
   document.querySelectorAll('dialog.modal-dialog').forEach(dialog => {
@@ -1339,6 +1218,73 @@
     }, 4200);
   }
 
+  /* =========================================================
+     LOADING STATES (UI/UX Pro Max Priority 2)
+     ========================================================= */
+  function setButtonLoading(btn, isLoading) {
+    if (!btn) return;
+    if (isLoading) {
+      btn.classList.add('btn-loading');
+      btn.setAttribute('aria-busy', 'true');
+      btn.disabled = true;
+    } else {
+      btn.classList.remove('btn-loading');
+      btn.removeAttribute('aria-busy');
+      btn.disabled = false;
+    }
+  }
+
+  /* =========================================================
+     FORM ERROR STATES (UI/UX Pro Max Priority 8)
+     ========================================================= */
+  function showFieldError(input, message) {
+    if (!input) return;
+    input.classList.add('error');
+    input.setAttribute('aria-invalid', 'true');
+    // Remove existing error
+    const existing = input.parentNode.querySelector('.field-error');
+    if (existing) existing.remove();
+    const errorEl = document.createElement('span');
+    errorEl.className = 'field-error';
+    errorEl.textContent = message;
+    errorEl.setAttribute('aria-live', 'polite');
+    input.parentNode.appendChild(errorEl);
+  }
+
+  function clearFieldError(input) {
+    if (!input) return;
+    input.classList.remove('error');
+    input.removeAttribute('aria-invalid');
+    const existing = input.parentNode.querySelector('.field-error');
+    if (existing) existing.remove();
+  }
+
+  /* =========================================================
+     DEEP LINKING SUPPORT (UI/UX Pro Max Priority 9)
+     ========================================================= */
+  function handleDeepLink() {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const validViews = ['inbox', 'today', 'upcoming', 'pinned', 'trash', 'completed'];
+    if (validViews.includes(hash)) {
+      state.ui.activeView = hash;
+      state.ui.selectedTaskId = null;
+      saveState();
+      renderAll();
+    } else if (hash.startsWith('task:')) {
+      const taskId = hash.replace('task:', '');
+      const task = state.tasks.find(t => t.id === taskId);
+      if (task) {
+        state.ui.selectedTaskId = taskId;
+        saveState();
+        renderTaskFeed();
+        renderInspector();
+      }
+    }
+  }
+
+  window.addEventListener('hashchange', handleDeepLink);
+
   function openListModal(listId = null) {
     editingListId = listId;
     const existing = listId ? state.lists.find(l => l.id === listId) : null;
@@ -1361,6 +1307,7 @@
     el.drawerBackdrop.classList.remove('open');
     el.drawerBackdrop.setAttribute('aria-hidden', 'true');
     el.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    el.sidebarPane.setAttribute('aria-expanded', 'false');
   }
 
   /* =========================================================
@@ -1398,7 +1345,7 @@
       if (state.ui.activeView === lid) state.ui.activeView = 'inbox';
       saveState();
       renderAll();
-      showToast('List deleted (tasks moved to Inbox)', true);
+      showToast('List deleted — tasks moved to Inbox', true);
       return;
     }
     const row = e.target.closest('[data-view]');
@@ -1446,6 +1393,25 @@
     saveState();
     renderWorkspaceHeader();
     renderTaskFeed();
+  });
+
+  el.priorityFilters.addEventListener('keydown', e => {
+    const btn = e.target.closest('[data-prio]');
+    if (!btn) return;
+    const buttons = Array.from(el.priorityFilters.querySelectorAll('[data-prio]'));
+    const idx = buttons.indexOf(btn);
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextIdx = (idx + 1) % buttons.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      nextIdx = (idx - 1 + buttons.length) % buttons.length;
+    }
+    if (nextIdx !== idx) {
+      buttons[nextIdx].focus();
+      buttons[nextIdx].click();
+    }
   });
 
   el.sortSelect.addEventListener('change', () => {
@@ -1527,7 +1493,7 @@
     bulkMode = false;
     saveState();
     renderAll();
-    showToast('Selected tasks completed', true);
+    showToast('Selected tasks done', true);
   });
 
   el.bulkHighPrioBtn.addEventListener('click', () => {
@@ -1566,7 +1532,7 @@
     bulkMode = false;
     saveState();
     renderAll();
-    showToast(state.ui.activeView === 'trash' ? 'Selected tasks deleted forever' : 'Selected tasks moved to Trash', true);
+    showToast(state.ui.activeView === 'trash' ? 'Selected tasks deleted forever' : 'Selected tasks moved to trash', true);
   });
 
   el.mobileMenuBtn.addEventListener('click', () => {
@@ -1574,6 +1540,7 @@
     el.drawerBackdrop.classList.toggle('open', isOpen);
     el.drawerBackdrop.setAttribute('aria-hidden', String(!isOpen));
     el.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    el.sidebarPane.setAttribute('aria-expanded', String(isOpen));
   });
   el.drawerBackdrop.addEventListener('click', closeMobileSidebar);
 
@@ -1596,6 +1563,25 @@
     state.ui.theme = card.dataset.setTheme;
     saveState();
     applyTheme();
+  });
+
+  el.themeOptionGrid.addEventListener('keydown', e => {
+    const card = e.target.closest('[data-set-theme]');
+    if (!card) return;
+    const cards = Array.from(el.themeOptionGrid.querySelectorAll('[data-set-theme]'));
+    const idx = cards.indexOf(card);
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextIdx = (idx + 1) % cards.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      nextIdx = (idx - 1 + cards.length) % cards.length;
+    }
+    if (nextIdx !== idx) {
+      cards[nextIdx].focus();
+      cards[nextIdx].click();
+    }
   });
 
   el.listColorSwatches.addEventListener('click', e => {
@@ -1658,14 +1644,6 @@
         renderAll();
       } else if (action === 'focus-composer') {
         el.composerInput.focus();
-      } else if (action === 'load-sample') {
-        snapshotForUndo();
-        const demo = createSampleState();
-        state.tasks = demo.tasks;
-        state.lists = demo.lists;
-        saveState();
-        renderAll();
-        showToast('Sample tasks loaded', true);
       }
       return;
     }
@@ -1792,6 +1770,28 @@
     renderTaskFeed();
     renderInspector();
   });
+
+  /* Swipe-to-close inspector on mobile */
+  let inspectorTouchStartX = 0;
+  let inspectorTouchStartY = 0;
+  el.inspectorPane.addEventListener('touchstart', e => {
+    inspectorTouchStartX = e.touches[0].clientX;
+    inspectorTouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  el.inspectorPane.addEventListener('touchend', e => {
+    if (el.inspectorPane.classList.contains('closed')) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const dx = touchEndX - inspectorTouchStartX;
+    const dy = Math.abs(touchEndY - inspectorTouchStartY);
+    if (dx > 100 && dy < 100) {
+      state.ui.selectedTaskId = null;
+      saveState();
+      renderTaskFeed();
+      renderInspector();
+    }
+  }, { passive: true });
 
   el.inspCompleteBtn.addEventListener('click', () => {
     if (state.ui.selectedTaskId) toggleTaskComplete(state.ui.selectedTaskId);
@@ -2018,7 +2018,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('Backup JSON exported');
+    showToast('Backup exported');
   });
 
   el.importJsonBtn.addEventListener('click', () => el.importFileInput.click());
@@ -2071,16 +2071,11 @@
   });
 
   el.resetDemoBtn.addEventListener('click', () => {
-    snapshotForUndo();
-    const demo = createSampleState();
-    state.tasks = demo.tasks;
-    state.lists = demo.lists;
-    state.ui.selectedTaskId = null;
-    state.ui.activeView = 'inbox';
+    state.tasks = [];
     saveState();
     renderAll();
     closeModal('settingsModal');
-    showToast('Sample tasks restored', true);
+    showToast('All tasks cleared');
   });
 
   document.addEventListener('keydown', e => {
@@ -2147,5 +2142,6 @@
   try {
     if (!localStorage.getItem(STORAGE_KEY)) saveState();
   } catch (err) {}
+  handleDeepLink();
   renderAll();
 })();

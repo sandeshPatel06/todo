@@ -1,0 +1,14 @@
+# TaskDesk robots.txt
+# https://sandeshPatel06.github.io/todo/robots.txt
+
+User-agent: *
+Allow: /
+
+# Block private/internal paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+Disallow: /.git/
+
+# Sitemap location
+Sitemap: https://sandeshPatel06.github.io/todo/sitemap.xml
